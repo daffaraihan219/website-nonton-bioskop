@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nonton Bareng - Pesan Kursi Bioskop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="app">
+    <!-- F1 + F2: PANEL SAMPING (menu vertikal, submenu buka-tutup) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">🎬 <span>NontonBareng</span></div>
+      <nav>
+        <ul class="menu">
+          <li><a href="#" class="menu-link active" data-view="beranda">🏠 Beranda</a></li>
+
+          <li class="has-sub">
+            <button type="button" class="menu-link toggle" data-sub="subFilm">🎞️ Film <span class="arrow">▾</span></button>
+            <ul class="submenu" id="subFilm">
+              <li><a href="#" data-view="beranda" data-filter="Semua">Semua Kelas</a></li>
+              <li><a href="#" data-view="beranda" data-filter="Reguler">Reguler</a></li>
+              <li><a href="#" data-view="beranda" data-filter="Sofa">Sofa</a></li>
+              <li><a href="#" data-view="beranda" data-filter="VIP">VIP</a></li>
+            </ul>
+          </li>
+
+          <li class="has-sub">
+            <button type="button" class="menu-link toggle" data-sub="subPesanan">🎟️ Pesanan <span class="arrow">▾</span></button>
+            <ul class="submenu" id="subPesanan">
+              <li><a href="#" data-view="pesan">Form Pemesanan</a></li>
+              <li><a href="#" data-view="daftar">Daftar Pesanan</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#" class="menu-link" data-view="ringkasan">📊 Ringkasan</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <!-- F1: HEADER -->
+      <header class="topbar">
+        <button type="button" class="hamburger" id="btnMenu" aria-label="Buka menu">☰</button>
+        <h1>Nonton Bareng</h1>
+        <button type="button" class="mode-btn" id="btnMode" title="Mode gelap">🌙</button>
+      </header>
+
+      <main>
+        <!-- ================= BERANDA ================= -->
+        <section class="view" id="view-beranda">
+          <!-- F4: Beranda dinamis -->
+          <div class="sapaan">
+            <h2 id="sapaan">Selamat datang</h2>
+            <p id="tanggal"></p>
+          </div>
+
+          <!-- 3 kotak statistik -->
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Jumlah Film</span><strong id="statFilm">0</strong></div>
+            <div class="stat"><span class="stat-label">Total Pesanan</span><strong id="statPesanan">0</strong></div>
+            <div class="stat"><span class="stat-label">Total Pendapatan</span><strong id="statUang">Rp 0</strong></div>
+          </div>
+
+          <!-- Kotak cari (fitur tambahan 1) + F6: Filter kategori -->
+          <div class="toolbar">
+            <input type="search" id="cari" placeholder="🔍 Cari judul film...">
+            <div class="chips" id="chips">
+              <button type="button" class="chip active" data-filter="Semua">Semua</button>
+              <button type="button" class="chip" data-filter="Reguler">Reguler</button>
+              <button type="button" class="chip" data-filter="Sofa">Sofa</button>
+              <button type="button" class="chip" data-filter="VIP">VIP</button>
+            </div>
+          </div>
+          <p class="info-jumlah" id="infoJumlah"></p>
+
+          <!-- F5: Item dari array of object -->
+          <div class="list" id="daftarFilm"></div>
+        </section>
+
+        <!-- ================= FORM PEMESANAN ================= -->
+        <section class="view hidden" id="view-pesan">
+          <h2>Form Pemesanan Kursi</h2>
+          <!-- F7: minimal 5 isian, 3 jenis input -->
+          <form id="formPesan" novalidate class="card form">
+            <div class="field">
+              <label for="nama">Nama Pemesan</label>
+              <input type="text" id="nama" placeholder="Nama lengkap">
+              <span class="error" id="err-nama"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="nama@email.com">
+              <span class="error" id="err-email"></span>
+            </div>
+
+            <div class="field">
+              <label for="tanggalNonton">Tanggal Nonton</label>
+              <input type="date" id="tanggalNonton">
+              <span class="error" id="err-tanggalNonton"></span>
+            </div>
+
+            <div class="field">
+              <label for="tayang">Film &amp; Kelas Kursi</label>
+              <select id="tayang"></select>
+              <span class="error" id="err-tayang"></span>
+            </div>
+
+            <div class="field">
+              <label for="jumlah">Jumlah Kursi (1-10)</label>
+              <input type="number" id="jumlah" min="1" max="10" value="1">
+              <span class="error" id="err-jumlah"></span>
+            </div>
+
+            <div class="field">
+              <label for="makanan">Paket Makanan</label>
+              <select id="makanan">
+                <option value="0">Tanpa paket (Rp 0)</option>
+                <option value="35000">Paket Hemat (Rp 35.000)</option>
+                <option value="60000">Paket Combo (Rp 60.000)</option>
+                <option value="95000">Paket Keluarga (Rp 95.000)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Metode Pembayaran</label>
+              <div class="radios">
+                <label><input type="radio" name="bayar" value="Tunai" checked> Tunai</label>
+                <label><input type="radio" name="bayar" value="QRIS"> QRIS</label>
+                <label><input type="radio" name="bayar" value="Transfer"> Transfer</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="check"><input type="checkbox" id="member"> Saya member (diskon 10% harga tiket)</label>
+            </div>
+
+            <!-- F9: Perhitungan otomatis -->
+            <div class="rincian" id="rincian">
+              <div><span>Harga tiket x kursi</span><b id="rSubtotal">Rp 0</b></div>
+              <div><span>Paket makanan</span><b id="rMakanan">Rp 0</b></div>
+              <div><span>Diskon member</span><b id="rDiskon">- Rp 0</b></div>
+              <div class="total"><span>Total Bayar</span><b id="rTotal">Rp 0</b></div>
+            </div>
+
+            <!-- F8: pesan validasi di halaman (tanpa alert) -->
+            <div class="status" id="pesanStatus" role="status"></div>
+
+            <button type="submit" class="btn-primary">Pesan Sekarang</button>
+          </form>
+        </section>
+
+        <!-- ================= DAFTAR PESANAN ================= -->
+        <section class="view hidden" id="view-daftar">
+          <h2>Daftar Pesanan</h2>
+          <div class="card table-wrap">
+            <!-- F10: Tabel dari array + tombol hapus -->
+            <table>
+              <thead>
+                <tr>
+                  <th>No</th><th>Nama</th><th>Film</th><th>Kelas</th>
+                  <th>Kursi</th><th>Tanggal</th><th>Bayar</th><th>Total</th><th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelPesanan"></tbody>
+            </table>
+            <p class="kosong hidden" id="kosong">Belum ada pesanan.</p>
+          </div>
+        </section>
+
+        <!-- ================= RINGKASAN ================= -->
+        <section class="view hidden" id="view-ringkasan">
+          <h2>Ringkasan</h2>
+          <!-- F11: jumlah, total, item terbanyak -->
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Jumlah Pesanan</span><strong id="sumJumlah">0</strong></div>
+            <div class="stat"><span class="stat-label">Total Pendapatan</span><strong id="sumTotal">Rp 0</strong></div>
+            <div class="stat"><span class="stat-label">Film Terbanyak Dipesan</span><strong id="sumTerbanyak">-</strong></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- F12: Footer -->
+      <footer>
+        &copy; <span id="tahun"></span> Nonton Bareng &middot; Nama: <b>Nama Kamu</b> &middot; NIM: <b>123456789</b>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
